@@ -1,3 +1,6 @@
+## [1.26.1] - 2026-12-06
+- **Base image ubuntu 22.04 → 24.04.** Part of the suite-wide security-upgrade wave (Node 24 / OpenResty 1.31.9.1); the client installer toolchain builds against the newer glibc/OpenSSL with no script changes.
+
 ## [1.26.0] - 2026-08-29
 - **Security (C4/H12/M32/M33):** the directory bind password is no longer baked into the world-readable SSH key script or passed on argv (`-w`). It is written to `/etc/ldap-ssh-key.pass` (mode `0640 root:nogroup`) and read via `ldapsearch -y`; the key script now uses `ldaps://` with a configurable `ldap_tls_reqcert` (default `demand`, `never` for loopback).
 - **Security (H12):** removed the unconditional `sudoHost`/`sudoCommand` `ALL/ALL` `sudoRole` stamping on new accounts in `sso-manager-node` (`user_ldap.js`); the native SSSD `sudo_provider` and `sssd-sudo.socket` are intentionally not enabled until per-host `sudoRole` scoping exists (design-gap D5).
