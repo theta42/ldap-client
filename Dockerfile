@@ -8,7 +8,7 @@
 # own Dockerfile.openldap uses for slapd. index.sh's systemctl calls are
 # no-ops via the stub below; sssd/sshd are (re)started for real by the
 # entrypoint that runs after it.
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
 		openssh-server sudo sssd sssd-ldap libnss-sss libpam-sss ldap-utils \
